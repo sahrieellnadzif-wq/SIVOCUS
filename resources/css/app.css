@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source '../../app/Models/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy-800: #14273e;
+    --color-navy-900: #0b1d33;
+    --color-navy-950: #071526;
+
+    --color-teal-400: #2dd4bf;
+    --color-teal-500: #0d9488;
+    --color-teal-600: #088077;
+    --color-teal-700: #0f766e;
+
+    --color-softbg: #f3f8f9;
+    --color-inputbg: #e5f0f2;
+}
+
+:root {
+    --bg-primary: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+}
+
+.dark {
+    --color-softbg: #0b1522;
+    --color-inputbg: #162536;
+    --bg-primary: #070f1a;
+    --bg-card: #0f1e31;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #1e293b;
+    color-scheme: dark;
+}
+
+/* Global Dark Mode Form Control Safety (prevents white-on-white focus & native option bugs) */
+.dark select,
+.dark select option,
+.dark select optgroup {
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.dark textarea:focus,
+.dark select:focus {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #94a3b8;
+}
+
+html,
+body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+}
+
+/* Lenis smooth scrolling recommendations */
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
