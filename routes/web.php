@@ -10,6 +10,24 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+// Fallback penyajian file unggahan (agar foto profil, banner, dan berkas tampil di shared hosting tanpa symlink)
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim($path, '/');
+
+    abort_if(
+        $cleanPath === ''
+        || str_contains($cleanPath, '..')
+        || str_contains($cleanPath, "\0")
+        || ! Storage::disk('public')->exists($cleanPath),
+        404
+    );
+
+    return Storage::disk('public')->response($cleanPath, null, [
+        'Cache-Control' => 'public, max-age=604800',
+    ]);
+})->where('path', '.*')->name('storage.fallback');
 
 // Halaman Utama (Landing Page SIVOCUS)
 Route::get('/', [LandingController::class, 'index'])->name('landing');

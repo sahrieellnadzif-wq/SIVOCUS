@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -40,5 +41,17 @@ class ExampleTest extends TestCase
         // Pressing Back to dashboard right after logout redirects to Landing Page
         $this->get(route('mahasiswa.dashboard'))
             ->assertRedirect(route('landing'));
+    }
+
+    public function test_storage_fallback_route_serves_uploaded_public_files_safely(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('profile-photos/sample.txt', 'hello-photo');
+
+        $this->get('/storage/profile-photos/sample.txt')
+            ->assertOk();
+
+        $this->get('/storage/../.env')
+            ->assertNotFound();
     }
 }
