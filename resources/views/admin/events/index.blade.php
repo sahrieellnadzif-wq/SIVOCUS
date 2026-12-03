@@ -37,6 +37,9 @@
                         <div class="min-w-0 flex-1">
                             <h3 class="break-words text-base font-bold text-slate-900 dark:text-white">{{ $event->title }}</h3>
                             <p data-mobile-event-description class="mt-1 break-words text-sm leading-6 text-slate-600 dark:text-slate-400">{{ $event->description }}</p>
+                            @if($event->creator)
+                                <p class="mt-1.5 text-xs font-medium text-slate-400 dark:text-slate-500">Dibuat oleh: <span class="font-semibold text-slate-600 dark:text-slate-300">{{ $event->creator->name }}</span></p>
+                            @endif
                         </div>
                     </div>
 
@@ -78,20 +81,30 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col gap-2 sm:flex-row">
+                    @php($canManageEvent = $event->isOwnedBy(auth()->user()))
+                    <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                         <a href="{{ route('admin.dashboard', ['event_id' => $event->id]) }}" class="inline-flex min-h-11 items-center justify-center rounded-lg border border-indigo-200 px-3 py-2 text-sm font-bold text-indigo-700 transition hover:bg-indigo-50 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
                             Lihat pendaftar
                         </a>
-                        @if($event->applications_count === 0)
-                            <form action="{{ route('admin.events.destroy', $event) }}" method="POST" onsubmit="return confirm('Hapus kegiatan ini secara permanen? Data divisi dan foto kegiatan juga akan dihapus.')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-rose-200 px-3 py-2 text-sm font-bold text-rose-700 transition hover:bg-rose-50 sm:w-auto dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/40">
-                                    Hapus
-                                </button>
-                            </form>
+                        @if($canManageEvent)
+                            <a href="{{ route('admin.events.edit', $event) }}" class="inline-flex min-h-11 items-center justify-center rounded-lg border border-teal-200 px-3 py-2 text-sm font-bold text-teal-700 transition hover:bg-teal-50 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-300">
+                                Edit
+                            </a>
+                            @if($event->applications_count === 0)
+                                <form action="{{ route('admin.events.destroy', $event) }}" method="POST" data-confirm-title="Hapus kegiatan?" data-confirm-message="Data kegiatan dan divisinya akan dihapus permanen." data-confirm-ok="Ya, Hapus" data-confirm-tone="danger">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-rose-200 px-3 py-2 text-sm font-bold text-rose-700 transition hover:bg-rose-50 sm:w-auto dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/40">
+                                        Hapus
+                                    </button>
+                                </form>
+                            @else
+                                <p class="self-center text-xs text-slate-400">Tidak bisa dihapus: sudah ada pendaftar</p>
+                            @endif
                         @else
-                            <p class="self-center text-xs text-slate-400">Tidak bisa dihapus: sudah ada pendaftar</p>
+                            <span class="inline-flex items-center rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                Dikelola oleh {{ $event->creator?->name ?? 'Admin lain' }}
+                            </span>
                         @endif
                     </div>
                 </article>
@@ -129,7 +142,7 @@
                                     <span class="min-w-0">
                                         <span class="block font-bold text-slate-900 dark:text-white">{{ $event->title }}</span>
                                         <span class="mt-1 block max-w-xs truncate text-xs font-normal text-slate-500 dark:text-slate-400">{{ $event->description }}</span>
-                                        <span class="mt-1 block text-xs font-medium text-slate-500 dark:text-slate-400">Kuota {{ $event->target_quota }} orang</span>
+                                        <span class="mt-1 block text-xs font-medium text-slate-500 dark:text-slate-400">Kuota {{ $event->target_quota }} orang @if($event->creator) · Dibuat oleh {{ $event->creator->name }} @endif</span>
                                     </span>
                                 </span>
                             </th>
@@ -158,20 +171,30 @@
                                 </span>
                             </td>
                             <td class="px-5 py-4 align-top">
+                                @php($canManageEvent = $event->isOwnedBy(auth()->user()))
                                 <div class="flex flex-col items-stretch justify-end gap-2 sm:flex-row sm:items-center">
                                     <a href="{{ route('admin.dashboard', ['event_id' => $event->id]) }}" class="inline-flex justify-center whitespace-nowrap rounded-lg border border-indigo-200 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-50 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
                                         Lihat pendaftar
                                     </a>
-                                    @if($event->applications_count === 0)
-                                        <form action="{{ route('admin.events.destroy', $event) }}" method="POST" onsubmit="return confirm('Hapus kegiatan ini secara permanen? Data divisi dan foto kegiatan juga akan dihapus.')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="inline-flex w-full justify-center whitespace-nowrap rounded-lg border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50 sm:w-auto dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/40">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                    @if($canManageEvent)
+                                        <a href="{{ route('admin.events.edit', $event) }}" class="inline-flex justify-center whitespace-nowrap rounded-lg border border-teal-200 px-3 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-50 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-300">
+                                            Edit
+                                        </a>
+                                        @if($event->applications_count === 0)
+                                            <form action="{{ route('admin.events.destroy', $event) }}" method="POST" data-confirm-title="Hapus kegiatan?" data-confirm-message="Data kegiatan dan divisinya akan dihapus permanen." data-confirm-ok="Ya, Hapus" data-confirm-tone="danger">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="inline-flex w-full justify-center whitespace-nowrap rounded-lg border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50 sm:w-auto dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/40">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @else
+                                            <span class="text-right text-xs text-slate-400">Tidak bisa dihapus: sudah ada pendaftar</span>
+                                        @endif
                                     @else
-                                        <span class="text-right text-xs text-slate-400">Tidak bisa dihapus: sudah ada pendaftar</span>
+                                        <span class="whitespace-nowrap rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                            Dikelola {{ $event->creator?->name ?? 'Admin lain' }}
+                                        </span>
                                     @endif
                                 </div>
                             </td>

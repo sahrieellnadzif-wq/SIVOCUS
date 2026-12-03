@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
     protected $fillable = [
+        'created_by',
         'title',
         'slug',
         'description',
@@ -29,6 +31,24 @@ class Event extends Model
         'announcement_date' => 'datetime',
         'is_active' => 'boolean',
     ];
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function isOwnedBy(?User $user): bool
+    {
+        if (! $user) {
+            return false;
+        }
+
+        if ($this->created_by === null) {
+            return true;
+        }
+
+        return (int) $this->created_by === (int) $user->id;
+    }
 
     public function divisions(): HasMany
     {

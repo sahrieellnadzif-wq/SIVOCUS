@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Application;
 use App\Models\Event;
 use App\Models\User;
 use App\Notifications\VolunteerNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +22,10 @@ class EventController extends Controller
 {
     public function index(): View
     {
-        $events = Event::withCount(['applications', 'divisions'])->latest()->get();
+        $events = Event::with('creator')
+            ->withCount(['applications', 'divisions'])
+            ->latest()
+            ->get();
 
         return view('admin.events.index', compact('events'));
     }
@@ -32,7 +37,194 @@ class EventController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+        $validated = $this->validateEventRequest($request);
+
+        $bannerImagePath = null;
+        if ($request->hasFile('banner_image')) {
+            $bannerImagePath = $request->file('banner_image')->store('event-banners', 'public');
+
+            if (! $bannerImagePath) {
+                throw new RuntimeException('Foto kegiatan gagal disimpan. Silakan coba lagi.');
+            }
+        }
+
+        try {
+            $event = DB::transaction(function () use ($validated, $bannerImagePath): Event {
+                $divisionData = $validated['divisions'];
+                unset($validated['divisions'], $validated['banner_image']);
+
+                $baseSlug = Str::slug($validated['title']) ?: 'event';
+                $slug = $baseSlug;
+                $suffix = 2;
+
+                while (Event::where('slug', $slug)->exists()) {
+                    $slug = "{$baseSlug}-{$suffix}";
+                    $suffix++;
+                }
+
+                $event = Event::create([
+                    ...$validated,
+                    'created_by' => Auth::id(),
+                    'slug' => $slug,
+                    'banner_image' => $bannerImagePath,
+                    'is_active' => true,
+                ]);
+
+                $event->divisions()->createMany($divisionData);
+
+                return $event;
+            });
+        } catch (Throwable $exception) {
+            if ($bannerImagePath && ! Storage::disk('public')->delete($bannerImagePath)) {
+                report(new RuntimeException('Foto kegiatan gagal dibersihkan setelah pembuatan kegiatan dibatalkan.'));
+            }
+
+            throw $exception;
+        }
+
+        $students = User::where('role', 'mahasiswa')->get();
+        if ($students->isNotEmpty()) {
+            Notification::send($students, new VolunteerNotification(
+                title: 'Kegiatan Volunteer Baru Dibuka',
+                message: "Kegiatan \"{$event->title}\" kini tersedia dengan total kuota {$event->target_quota} volunteer. Cek detail dan divisi yang tersedia.",
+                category: 'event_baru',
+                actionUrl: route('mahasiswa.events.show', $event, false),
+                actionLabel: 'Lihat Detail Kegiatan',
+                meta: [
+                    'event' => $event->title,
+                ],
+            ));
+        }
+
+        return redirect()->route('admin.events.index')
+            ->with('success', "Kegiatan {$event->title} berhasil dibuat dan siap ditampilkan sesuai jadwal pendaftaran.");
+    }
+
+    public function edit(Event $event): View
+    {
+        abort_unless($event->isOwnedBy(Auth::user()), 403, 'Hanya admin pembuat kegiatan yang dapat mengedit kegiatan ini.');
+
+        $event->load('divisions');
+        $usedDivisionIds = $this->usedDivisionIdsForEvent($event);
+
+        return view('admin.events.edit', compact('event', 'usedDivisionIds'));
+    }
+
+    public function update(Request $request, Event $event): RedirectResponse
+    {
+        abort_unless($event->isOwnedBy(Auth::user()), 403, 'Hanya admin pembuat kegiatan yang dapat mengubah kegiatan ini.');
+
+        $validated = $this->validateEventRequest($request, allowDivisionIds: true);
+
+        $newBannerPath = null;
+        $previousBannerPath = $event->banner_image;
+
+        if ($request->hasFile('banner_image')) {
+            $newBannerPath = $request->file('banner_image')->store('event-banners', 'public');
+
+            if (! $newBannerPath) {
+                throw new RuntimeException('Foto kegiatan baru gagal disimpan. Silakan coba lagi.');
+            }
+        }
+
+        try {
+            DB::transaction(function () use ($event, $validated, $newBannerPath): void {
+                $divisionRows = $validated['divisions'];
+                unset($validated['divisions'], $validated['banner_image']);
+
+                $updateData = [...$validated];
+                if ($newBannerPath !== null) {
+                    $updateData['banner_image'] = $newBannerPath;
+                }
+
+                $event->update($updateData);
+
+                $existingDivisions = $event->divisions()->get()->keyBy('id');
+                $usedDivisionIds = $this->usedDivisionIdsForEvent($event);
+                $keptIds = [];
+
+                foreach ($divisionRows as $row) {
+                    $divisionId = isset($row['id']) ? (int) $row['id'] : null;
+                    $payload = [
+                        'name' => $row['name'],
+                        'target_quota' => $row['target_quota'],
+                        'job_description' => $row['job_description'] ?? null,
+                        'special_requirements' => $row['special_requirements'] ?? null,
+                    ];
+
+                    if ($divisionId && $existingDivisions->has($divisionId)) {
+                        $existingDivisions->get($divisionId)->update($payload);
+                        $keptIds[] = $divisionId;
+                    } else {
+                        $created = $event->divisions()->create($payload);
+                        $keptIds[] = $created->id;
+                    }
+                }
+
+                $deletableIds = $existingDivisions->keys()
+                    ->diff($keptIds)
+                    ->diff($usedDivisionIds)
+                    ->all();
+
+                if (! empty($deletableIds)) {
+                    $event->divisions()->whereIn('id', $deletableIds)->delete();
+                }
+            });
+        } catch (Throwable $exception) {
+            if ($newBannerPath && Storage::disk('public')->exists($newBannerPath)) {
+                Storage::disk('public')->delete($newBannerPath);
+            }
+
+            throw $exception;
+        }
+
+        if ($newBannerPath && $previousBannerPath && Storage::disk('public')->exists($previousBannerPath)) {
+            Storage::disk('public')->delete($previousBannerPath);
+        }
+
+        return redirect()->route('admin.events.index')
+            ->with('success', "Perubahan pada kegiatan {$event->title} berhasil disimpan.");
+    }
+
+    public function destroy(Event $event): RedirectResponse
+    {
+        abort_unless($event->isOwnedBy(Auth::user()), 403, 'Hanya admin pembuat kegiatan yang dapat menghapus kegiatan ini.');
+
+        $bannerImagePath = $event->banner_image;
+
+        $deleted = DB::transaction(function () use ($event): bool {
+            $event = Event::query()->lockForUpdate()->findOrFail($event->id);
+
+            if ($event->applications()->exists()) {
+                return false;
+            }
+
+            $event->delete();
+
+            return true;
+        });
+
+        if (! $deleted) {
+            return redirect()->route('admin.events.index')
+                ->with('error', 'Kegiatan tidak bisa dihapus karena sudah memiliki pendaftar. Riwayat pendaftaran dan seleksi tetap disimpan.');
+        }
+
+        if ($bannerImagePath
+            && Storage::disk('public')->exists($bannerImagePath)
+            && ! Storage::disk('public')->delete($bannerImagePath)) {
+            throw new RuntimeException('Kegiatan berhasil dihapus, tetapi foto kegiatan gagal dibersihkan.');
+        }
+
+        return redirect()->route('admin.events.index')
+            ->with('success', 'Kegiatan dan seluruh divisinya berhasil dihapus.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function validateEventRequest(Request $request, bool $allowDivisionIds = false): array
+    {
+        $rules = [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:2000'],
             'banner_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
@@ -47,7 +239,13 @@ class EventController extends Controller
             'divisions.*.target_quota' => ['required', 'integer', 'min:1', 'max:10000'],
             'divisions.*.job_description' => ['nullable', 'string', 'max:2000'],
             'divisions.*.special_requirements' => ['nullable', 'string', 'max:2000'],
-        ], [
+        ];
+
+        if ($allowDivisionIds) {
+            $rules['divisions.*.id'] = ['nullable', 'integer'];
+        }
+
+        return $request->validate($rules, [
             'required' => ':attribute wajib diisi.',
             'string' => ':attribute harus berupa teks.',
             'max.string' => ':attribute maksimal :max karakter.',
@@ -88,95 +286,21 @@ class EventController extends Controller
             'divisions.*.job_description' => 'Deskripsi tugas divisi',
             'divisions.*.special_requirements' => 'Persyaratan khusus divisi',
         ]);
-
-        $bannerImagePath = null;
-        if ($request->hasFile('banner_image')) {
-            $bannerImagePath = $request->file('banner_image')->store('event-banners', 'public');
-
-            if (! $bannerImagePath) {
-                throw new RuntimeException('Foto kegiatan gagal disimpan. Silakan coba lagi.');
-            }
-        }
-
-        try {
-            $event = DB::transaction(function () use ($validated, $bannerImagePath): Event {
-                $divisionData = $validated['divisions'];
-                unset($validated['divisions'], $validated['banner_image']);
-
-                $baseSlug = Str::slug($validated['title']) ?: 'event';
-                $slug = $baseSlug;
-                $suffix = 2;
-
-                while (Event::where('slug', $slug)->exists()) {
-                    $slug = "{$baseSlug}-{$suffix}";
-                    $suffix++;
-                }
-
-                $event = Event::create([
-                    ...$validated,
-                    'slug' => $slug,
-                    'banner_image' => $bannerImagePath,
-                    'is_active' => true,
-                ]);
-
-                $event->divisions()->createMany($divisionData);
-
-                return $event;
-            });
-        } catch (Throwable $exception) {
-            if ($bannerImagePath && ! Storage::disk('public')->delete($bannerImagePath)) {
-                report(new RuntimeException('Foto kegiatan gagal dibersihkan setelah pembuatan kegiatan dibatalkan.'));
-            }
-
-            throw $exception;
-        }
-
-        $students = User::where('role', 'mahasiswa')->get();
-        if ($students->isNotEmpty()) {
-            Notification::send($students, new VolunteerNotification(
-                title: 'Kegiatan Volunteer Baru Dibuka',
-                message: "Kegiatan \"{$event->title}\" kini tersedia dengan total kuota {$event->target_quota} volunteer. Cek detail dan divisi yang tersedia.",
-                category: 'event_baru',
-                actionUrl: route('mahasiswa.events.show', $event, false),
-                actionLabel: 'Lihat Detail Kegiatan',
-                meta: [
-                    'event' => $event->title,
-                ],
-            ));
-        }
-
-        return redirect()->route('admin.events.index')
-            ->with('success', "Kegiatan {$event->title} berhasil dibuat dan siap ditampilkan sesuai jadwal pendaftaran.");
     }
 
-    public function destroy(Event $event): RedirectResponse
+    /**
+     * @return array<int, int>
+     */
+    private function usedDivisionIdsForEvent(Event $event): array
     {
-        $bannerImagePath = $event->banner_image;
+        $firstChoice = Application::where('event_id', $event->id)
+            ->whereNotNull('division_first_choice_id')
+            ->pluck('division_first_choice_id');
 
-        $deleted = DB::transaction(function () use ($event): bool {
-            $event = Event::query()->lockForUpdate()->findOrFail($event->id);
+        $secondChoice = Application::where('event_id', $event->id)
+            ->whereNotNull('division_second_choice_id')
+            ->pluck('division_second_choice_id');
 
-            if ($event->applications()->exists()) {
-                return false;
-            }
-
-            $event->delete();
-
-            return true;
-        });
-
-        if (! $deleted) {
-            return redirect()->route('admin.events.index')
-                ->with('error', 'Kegiatan tidak bisa dihapus karena sudah memiliki pendaftar. Riwayat pendaftaran dan seleksi tetap disimpan.');
-        }
-
-        if ($bannerImagePath
-            && Storage::disk('public')->exists($bannerImagePath)
-            && ! Storage::disk('public')->delete($bannerImagePath)) {
-            throw new RuntimeException('Kegiatan berhasil dihapus, tetapi foto kegiatan gagal dibersihkan.');
-        }
-
-        return redirect()->route('admin.events.index')
-            ->with('success', 'Kegiatan dan seluruh divisinya berhasil dihapus.');
+        return $firstChoice->merge($secondChoice)->unique()->map(fn ($id) => (int) $id)->values()->all();
     }
 }

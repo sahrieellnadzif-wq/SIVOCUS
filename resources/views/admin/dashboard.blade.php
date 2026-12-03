@@ -87,14 +87,14 @@
     <!-- Filter Bar -->
     <div class="min-w-0 bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3 dark:border-slate-800 dark:bg-slate-900">
         <form method="GET" action="{{ route('admin.dashboard') }}" class="flex w-full min-w-0 flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-            <select name="event_id" onchange="this.form.submit()" class="w-full min-w-0 max-w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            <select name="event_id" onchange="this.form.submit()" class="sivocus-select w-full min-w-0 max-w-full rounded-xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:border-slate-300 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 sm:w-auto dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800/90 dark:text-slate-100">
                 <option value="" {{ ! $event ? 'selected' : '' }}>-- Semua Kegiatan --</option>
                 @foreach($events as $availableEvent)
                     <option value="{{ $availableEvent->id }}" {{ $event?->id === $availableEvent->id ? 'selected' : '' }}>{{ $availableEvent->title }}</option>
                 @endforeach
             </select>
 
-            <select name="status" onchange="this.form.submit()" class="w-full min-w-0 max-w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            <select name="status" onchange="this.form.submit()" class="sivocus-select w-full min-w-0 max-w-full rounded-xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:border-slate-300 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 sm:w-auto dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800/90 dark:text-slate-100">
                 <option value="">-- Semua Status --</option>
                 <option value="menunggu_berkas" {{ request('status') == 'menunggu_berkas' ? 'selected' : '' }}>Menunggu Review Berkas</option>
                 <option value="lolos_berkas" {{ request('status') == 'lolos_berkas' ? 'selected' : '' }}>Lolos Berkas</option>
@@ -104,7 +104,7 @@
                 <option value="tidak_lolos_wawancara" {{ request('status') == 'tidak_lolos_wawancara' ? 'selected' : '' }}>Tidak Lolos Wawancara</option>
             </select>
 
-            <select name="division_id" onchange="this.form.submit()" class="w-full min-w-0 max-w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            <select name="division_id" onchange="this.form.submit()" class="sivocus-select w-full min-w-0 max-w-full rounded-xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:border-slate-300 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 sm:w-auto dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800/90 dark:text-slate-100">
                 <option value="">-- Semua Divisi --</option>
                 @foreach($events as $availableEvent)
                     @if(! $event || $event->id === $availableEvent->id)

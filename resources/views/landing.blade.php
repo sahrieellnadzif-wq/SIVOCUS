@@ -24,8 +24,8 @@
     <!-- Sticky Glass Navbar -->
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-colors dark:border-white/10 dark:bg-navy-950/85">
         <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
-            <a href="{{ route('landing') }}" class="flex min-w-0 items-center gap-3">
-                <img src="{{ asset('images/uinssc-emblem.png') }}" alt="Logo UINSSC" class="h-9 w-auto shrink-0 drop-shadow-sm sm:h-11">
+            <a href="{{ route('landing') }}" class="group flex min-w-0 items-center gap-3">
+                <img src="{{ asset('images/uinssc-emblem.png') }}" alt="Logo UINSSC" class="h-9 w-auto shrink-0 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11">
                 <span class="min-w-0">
                     <span class="inline-block bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 bg-clip-text text-lg font-extrabold leading-tight tracking-tight text-transparent dark:from-amber-300 dark:via-amber-100 dark:to-emerald-400 sm:text-xl">
                         SIVOCUS
@@ -50,21 +50,12 @@
                     <x-theme-toggle />
                 </div>
 
-                @auth
-                    <a href="{{ $dashboardUrl }}" class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-navy-800 dark:bg-teal-500 dark:text-navy-950 dark:hover:bg-teal-400 sm:px-5 sm:py-2.5 sm:text-sm">
-                        <span>Dashboard</span>
-                        <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                        </svg>
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-navy-800 dark:bg-gradient-to-r dark:from-amber-300 dark:to-emerald-400 dark:text-navy-950 dark:hover:brightness-105 sm:px-5 sm:py-2.5 sm:text-sm">
-                        <span>Masuk</span>
-                        <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                        </svg>
-                    </a>
-                @endauth
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-navy-800 dark:bg-gradient-to-r dark:from-amber-300 dark:to-emerald-400 dark:text-navy-950 dark:hover:brightness-105 sm:px-5 sm:py-2.5 sm:text-sm">
+                    <span>Masuk</span>
+                    <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
 
                 <!-- Mobile Menu Toggle -->
                 <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:hidden">
@@ -105,8 +96,8 @@
                         </div>
 
                         <h1 class="text-3xl font-extrabold leading-[1.15] tracking-tight text-navy-900 dark:text-white sm:text-5xl lg:text-[3.25rem]">
-                            Daftar volunteer kampus,
-                            <span class="bg-gradient-to-r from-teal-700 via-emerald-600 to-amber-600 bg-clip-text text-transparent dark:from-amber-300 dark:via-emerald-300 dark:to-teal-400">
+                            <span data-scramble-seq="1" data-scramble="Daftar volunteer kampus,">Daftar volunteer kampus,</span>
+                            <span data-scramble-seq="2" data-scramble="pantau seleksi sampai tuntas." class="bg-gradient-to-r from-teal-700 via-emerald-600 to-amber-600 bg-clip-text text-transparent dark:from-amber-300 dark:via-emerald-300 dark:to-teal-400">
                                 pantau seleksi sampai tuntas.
                             </span>
                         </h1>
@@ -117,21 +108,12 @@
 
                         <!-- Primary & Secondary CTA -->
                         <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-                            @auth
-                                <a href="{{ $dashboardUrl }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy-900/15 transition hover:bg-navy-800 dark:bg-teal-500 dark:text-navy-950 dark:shadow-teal-500/15 dark:hover:bg-teal-400">
-                                    <span>Lanjut ke Dashboard</span>
-                                    <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                    </svg>
-                                </a>
-                            @else
-                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy-900/15 transition hover:bg-navy-800 dark:bg-gradient-to-r dark:from-amber-300 dark:to-emerald-400 dark:text-navy-950 dark:hover:brightness-105">
-                                    <span>Masuk dengan SSO Kampus</span>
-                                    <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                    </svg>
-                                </a>
-                            @endauth
+                            <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy-900/15 transition hover:bg-navy-800 dark:bg-gradient-to-r dark:from-amber-300 dark:to-emerald-400 dark:text-navy-950 dark:hover:brightness-105">
+                                <span>Masuk dengan SSO Kampus</span>
+                                <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                </svg>
+                            </a>
 
                             <a href="#alur" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800">
                                 <span>Lihat Cara Kerja</span>
@@ -143,15 +125,15 @@
 
                         <!-- Live Summary Stats -->
                         <div class="grid grid-cols-3 gap-3 pt-4 sm:max-w-lg sm:gap-5">
-                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+                            <div class="cursor-default rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-400/80 hover:bg-teal-50/40 hover:shadow-md hover:shadow-teal-500/10 active:scale-[0.97] dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-teal-500/60 dark:hover:bg-teal-950/30">
                                 <p class="text-xl font-extrabold text-navy-900 dark:text-white sm:text-2xl">{{ $stats['active_events'] }}</p>
                                 <p class="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">Kegiatan Aktif</p>
                             </div>
-                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+                            <div class="cursor-default rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-400/80 hover:bg-emerald-50/40 hover:shadow-md hover:shadow-emerald-500/10 active:scale-[0.97] dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-950/30">
                                 <p class="text-xl font-extrabold text-teal-700 dark:text-teal-400 sm:text-2xl">{{ $stats['total_divisions'] }}</p>
                                 <p class="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">Divisi Tersedia</p>
                             </div>
-                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+                            <div class="cursor-default rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-amber-400/80 hover:bg-amber-50/40 hover:shadow-md hover:shadow-amber-500/10 active:scale-[0.97] dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-amber-400/60 dark:hover:bg-amber-950/30">
                                 <p class="text-xl font-extrabold text-amber-600 dark:text-amber-300 sm:text-2xl">{{ $stats['total_applications'] }}</p>
                                 <p class="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">Total Pendaftar</p>
                             </div>
@@ -162,7 +144,7 @@
                     <div class="lg:col-span-5">
                         <div class="relative mx-auto max-w-md lg:max-w-none">
                             <!-- Main Preview Card -->
-                            <div class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-2xl shadow-navy-900/10 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/40 sm:p-6">
+                            <div class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-2xl shadow-navy-900/10 transition-all duration-300 hover:border-teal-400/60 hover:shadow-teal-500/10 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/40 dark:hover:border-teal-500/40 sm:p-6">
                                 <div class="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
                                     <div>
                                         <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">Simulasi Pelacakan Status</p>
@@ -174,9 +156,9 @@
                                 </div>
 
                                 <!-- Step Timeline Preview -->
-                                <ol class="mt-5 space-y-4">
-                                    <li class="flex items-start gap-3">
-                                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+                                <ol class="mt-4 space-y-2">
+                                    <li class="flex cursor-default items-start gap-3 rounded-xl p-2 transition-all duration-200 hover:bg-emerald-50/70 active:scale-[0.99] dark:hover:bg-emerald-950/30">
+                                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xs">
                                             <svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.5 12.75l6 6 9-13.5" /></svg>
                                         </span>
                                         <div class="min-w-0 flex-1">
@@ -188,8 +170,8 @@
                                         </div>
                                     </li>
 
-                                    <li class="flex items-start gap-3">
-                                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-600 text-white">
+                                    <li class="flex cursor-default items-start gap-3 rounded-xl p-2 transition-all duration-200 hover:bg-violet-50/70 active:scale-[0.99] dark:hover:bg-violet-950/30">
+                                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-600 text-white shadow-xs">
                                             <svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25" /></svg>
                                         </span>
                                         <div class="min-w-0 flex-1">
@@ -201,8 +183,8 @@
                                         </div>
                                     </li>
 
-                                    <li class="flex items-start gap-3">
-                                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white">
+                                    <li class="flex cursor-default items-start gap-3 rounded-xl p-2 transition-all duration-200 hover:bg-amber-50/70 active:scale-[0.99] dark:hover:bg-amber-950/30">
+                                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white shadow-xs">
                                             <svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" /></svg>
                                         </span>
                                         <div class="min-w-0 flex-1">
@@ -281,11 +263,11 @@
                 @endphp
 
                 @foreach($steps as $step)
-                    <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-extrabold {{ $step['accent'] }}">
+                    <div class="group flex cursor-default flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-teal-400/70 hover:bg-teal-50/30 hover:shadow-lg hover:shadow-teal-500/10 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-500/60 dark:hover:bg-teal-950/25">
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-extrabold transition-transform duration-200 group-hover:scale-110 {{ $step['accent'] }}">
                             {{ $step['num'] }}
                         </span>
-                        <h3 class="mt-4 text-base font-extrabold text-navy-900 dark:text-white">{{ $step['title'] }}</h3>
+                        <h3 class="mt-4 text-base font-extrabold text-navy-900 transition-colors group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">{{ $step['title'] }}</h3>
                         <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">{{ $step['desc'] }}</p>
                     </div>
                 @endforeach
@@ -305,8 +287,8 @@
                             Daftar kegiatan volunteer resmi yang aktif di sistem. Masuk untuk melihat detail lengkap dan mengajukan pendaftaran.
                         </p>
                     </div>
-                    <a href="{{ $dashboardUrl }}" class="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-teal-700 transition hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300">
-                        <span>{{ auth()->check() ? 'Buka Semua di Dashboard' : 'Masuk untuk Mendaftar' }}</span>
+                    <a href="{{ route('login') }}" class="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-teal-700 transition hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300">
+                        <span>Masuk untuk Mendaftar</span>
                         <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                         </svg>
@@ -332,10 +314,10 @@
                                     ? route('mahasiswa.events.show', $event)
                                     : $dashboardUrl;
                             @endphp
-                            <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+                            <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-teal-400/70 hover:shadow-xl hover:shadow-teal-500/10 active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-500/60">
                                 <div class="relative h-40 w-full overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-teal-800">
                                     @if($event->banner_image)
-                                        <img src="{{ asset('storage/' . $event->banner_image) }}" alt="{{ $event->title }}" class="h-full w-full object-cover">
+                                        <img src="{{ asset('storage/' . $event->banner_image) }}" alt="{{ $event->title }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
                                         <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/20 to-transparent"></div>
                                     @else
                                         <div class="flex h-full w-full items-center justify-center p-6 text-center">
@@ -401,11 +383,11 @@
 
             <div class="mt-10 grid gap-6 lg:grid-cols-2">
                 <!-- Mahasiswa Role Card -->
-                <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <div class="group cursor-default rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-teal-400/80 hover:bg-teal-50/25 hover:shadow-xl hover:shadow-teal-500/10 active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-500/60 dark:hover:bg-teal-950/25 sm:p-8">
                     <div class="inline-flex items-center gap-2 rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
                         Portal Mahasiswa
                     </div>
-                    <h3 class="mt-4 text-xl font-extrabold text-navy-900 dark:text-white">Daftar mudah, pantau status tanpa bingung</h3>
+                    <h3 class="mt-4 text-xl font-extrabold text-navy-900 transition-colors group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">Daftar mudah, pantau status tanpa bingung</h3>
                     <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
                         Dirancang mobile-friendly agar mahasiswa bisa mendaftar dan mengecek progres seleksi kapan saja.
                     </p>
@@ -426,11 +408,11 @@
                 </div>
 
                 <!-- Admin Role Card -->
-                <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <div class="group cursor-default rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-amber-400/80 hover:bg-amber-50/25 hover:shadow-xl hover:shadow-amber-500/10 active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-400/60 dark:hover:bg-amber-950/20 sm:p-8">
                     <div class="inline-flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                         Panel Administrator / Panitia
                     </div>
-                    <h3 class="mt-4 text-xl font-extrabold text-navy-900 dark:text-white">Seleksi cepat, rapi, dan terdokumentasi</h3>
+                    <h3 class="mt-4 text-xl font-extrabold text-navy-900 transition-colors group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300">Seleksi cepat, rapi, dan terdokumentasi</h3>
                     <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
                         Semua data pendaftar, berkas, jadwal wawancara, dan rekap hasil tersimpan rapi tanpa spreadsheet terpisah.
                     </p>
@@ -463,40 +445,40 @@
                 </div>
 
                 <div class="mt-8 space-y-3">
-                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900" open>
+                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-300 open:border-teal-400/80 open:bg-teal-50/25 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700 dark:open:border-teal-500/60 dark:open:bg-teal-950/20" open>
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-navy-900 dark:text-white sm:text-base">
                             <span>Akun apa yang digunakan untuk masuk ke SIVOCUS?</span>
-                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
+                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-teal-600 transition group-open:rotate-180 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
                         </summary>
                         <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
                             Mahasiswa cukup masuk menggunakan <strong>NIM dan kata sandi SSO kampus</strong> (terhubung dengan Bridge API v2 UINSSC). Tidak perlu registrasi akun terpisah. Panitia/Admin masuk menggunakan akun administrator yang telah terdaftar.
                         </p>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-300 open:border-teal-400/80 open:bg-teal-50/25 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700 dark:open:border-teal-500/60 dark:open:bg-teal-950/20">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-navy-900 dark:text-white sm:text-base">
                             <span>Berkas apa saja yang perlu disiapkan sebelum mendaftar?</span>
-                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
+                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-teal-600 transition group-open:rotate-180 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
                         </summary>
                         <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
                             Siapkan nomor WhatsApp aktif, scan <strong>KTM</strong> (PDF/JPG/PNG), scan <strong>KRS atau KHS aktif</strong> (PDF/JPG/PNG), dan <strong>pas foto terbaru</strong> (JPG/PNG) dengan ukuran maksimal 10 MB per berkas. Surat pernyataan komitmen bersifat opsional.
                         </p>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-300 open:border-teal-400/80 open:bg-teal-50/25 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700 dark:open:border-teal-500/60 dark:open:bg-teal-950/20">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-navy-900 dark:text-white sm:text-base">
                             <span>Bagaimana cara mengetahui jadwal wawancara dan hasil seleksi?</span>
-                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
+                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-teal-600 transition group-open:rotate-180 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
                         </summary>
                         <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
                             Setiap pembaruan — mulai dari hasil seleksi berkas, penetapan jadwal wawancara, hingga keputusan akhir — akan langsung muncul di <strong>Pusat Notifikasi</strong> (ikon lonceng di bagian atas) serta di menu <strong>Status</strong> dan <strong>Jadwal</strong>.
                         </p>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-300 open:border-teal-400/80 open:bg-teal-50/25 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700 dark:open:border-teal-500/60 dark:open:bg-teal-950/20">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-navy-900 dark:text-white sm:text-base">
                             <span>Apakah satu mahasiswa bisa mendaftar lebih dari satu kegiatan?</span>
-                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
+                            <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-teal-600 transition group-open:rotate-180 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
                         </summary>
                         <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
                             Bisa. Anda dapat mendaftar pada kegiatan volunteer yang berbeda selama masa pendaftaran dibuka, dengan ketentuan satu kali pendaftaran per kegiatan.
@@ -520,8 +502,8 @@
                         Masuk ke portal SIVOCUS sekarang untuk melihat detail kegiatan volunteer terbaru dan mulai pendaftaran Anda.
                     </p>
                     <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                        <a href="{{ $dashboardUrl }}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-400 px-6 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg transition hover:brightness-105 sm:w-auto">
-                            <span>{{ auth()->check() ? 'Buka Dashboard SIVOCUS' : 'Masuk ke SIVOCUS' }}</span>
+                        <a href="{{ route('login') }}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-400 px-6 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg transition hover:brightness-105 sm:w-auto">
+                            <span>Masuk ke SIVOCUS</span>
                             <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                             </svg>
@@ -534,15 +516,19 @@
 
     <!-- Footer -->
     <footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-navy-950">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-            <div class="flex items-center gap-2.5">
-                <img src="{{ asset('images/uinssc-emblem.png') }}" alt="Logo UINSSC" class="h-7 w-auto">
-                <div>
-                    <p class="text-sm font-extrabold text-navy-900 dark:text-white">SIVOCUS</p>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Sistem Informasi Volunteer Kampus · UIN Siber Syekh Nurjati Cirebon</p>
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 text-center sm:flex-row sm:gap-4 sm:px-6 sm:text-left lg:px-8">
+            <div class="flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-3">
+                <img src="{{ asset('images/uinssc-emblem.png') }}" alt="Logo UINSSC" class="h-9 w-auto shrink-0 sm:h-8">
+                <div class="space-y-0.5">
+                    <p class="text-sm font-extrabold tracking-tight text-navy-900 dark:text-white">SIVOCUS</p>
+                    <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                        Sistem Informasi Volunteer Kampus
+                        <span class="hidden sm:inline"> · </span>
+                        <span class="block sm:inline">UIN Siber Syekh Nurjati Cirebon</span>
+                    </p>
                 </div>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+            <p class="border-t border-slate-200/80 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:border-t-0 sm:pt-0">
                 © 2026 SIVOCUS · Didukung oleh Bridge API v2 Kampus
             </p>
         </div>
@@ -552,19 +538,73 @@
         document.addEventListener('DOMContentLoaded', () => {
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
-            if (!btn || !menu) return;
-
-            btn.addEventListener('click', () => {
-                const isHidden = menu.classList.toggle('hidden');
-                btn.setAttribute('aria-expanded', String(!isHidden));
-            });
-
-            menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-                link.addEventListener('click', () => {
-                    menu.classList.add('hidden');
-                    btn.setAttribute('aria-expanded', 'false');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const isHidden = menu.classList.toggle('hidden');
+                    btn.setAttribute('aria-expanded', String(!isHidden));
                 });
-            });
+
+                menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        menu.classList.add('hidden');
+                        btn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // Gentle, continuous Text Scramble across the full hero headline
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const chars = 'abcdefghjkmnpqrstuvwxyz';
+                const parts = Array.from(document.querySelectorAll('[data-scramble-seq]'));
+
+                if (parts.length > 0) {
+                    const targets = parts.map((el) => el.dataset.scramble || el.textContent.trim());
+                    const totalChars = targets.reduce((sum, t) => sum + t.length, 0);
+                    const durationMs = 2300;
+                    const tickMs = 65;
+
+                    setTimeout(() => {
+                        const start = performance.now();
+                        let lastTick = 0;
+
+                        function step(now) {
+                            const progress = Math.min((now - start) / durationMs, 1);
+                            if (now - lastTick >= tickMs || progress >= 1) {
+                                lastTick = now;
+                                const lockedTotal = Math.floor(progress * totalChars);
+                                let offset = 0;
+
+                                parts.forEach((el, pIdx) => {
+                                    const target = targets[pIdx];
+                                    let out = '';
+                                    for (let i = 0; i < target.length; i++) {
+                                        const ch = target[i];
+                                        const globalIdx = offset + i;
+                                        if (ch === ' ' || ch === ',' || ch === '.' || globalIdx < lockedTotal) {
+                                            out += ch;
+                                        } else {
+                                            const randChar = chars[Math.floor(Math.random() * chars.length)];
+                                            out += (pIdx === 0 && i === 0) ? randChar.toUpperCase() : randChar;
+                                        }
+                                    }
+                                    el.textContent = out;
+                                    offset += target.length;
+                                });
+                            }
+
+                            if (progress < 1) {
+                                requestAnimationFrame(step);
+                            } else {
+                                parts.forEach((el, pIdx) => {
+                                    el.textContent = targets[pIdx];
+                                });
+                            }
+                        }
+
+                        requestAnimationFrame(step);
+                    }, 180);
+                }
+            }
         });
     </script>
 </body>

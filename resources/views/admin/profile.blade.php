@@ -19,7 +19,7 @@
             </div>
         </div>
 
-        <form action="{{ route('admin.profile.photo') }}" method="POST" enctype="multipart/form-data" class="space-y-3 border-b border-slate-100 py-5 dark:border-slate-800">
+        <form action="{{ route('admin.profile.photo') }}" method="POST" enctype="multipart/form-data" data-confirm-title="Simpan foto profil?" data-confirm-message="Foto profil administrator akan diperbarui." data-confirm-ok="Ya, Simpan" data-confirm-tone="primary" class="space-y-3 border-b border-slate-100 py-5 dark:border-slate-800">
             @csrf
             <div>
                 <label for="profile-photo" class="block text-sm font-bold text-slate-900 dark:text-white">Foto profil</label>

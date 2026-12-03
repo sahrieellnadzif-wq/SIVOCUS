@@ -91,6 +91,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        $request->session()->put('logged_out_to_landing', true);
 
         return redirect()->route('login')->with('success', 'Anda telah berhasil keluar.');
     }

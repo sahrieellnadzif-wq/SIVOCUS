@@ -14,7 +14,7 @@
         <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Atur jadwal pendaftaran dan pelaksanaan. Kegiatan akan muncul kepada mahasiswa berdasarkan periode pendaftarannya.</p>
     </header>
 
-    <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+    <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" data-confirm-title="Simpan kegiatan baru?" data-confirm-message="Pastikan data dan jadwal kegiatan sudah sesuai." data-confirm-ok="Ya, Simpan" data-confirm-tone="primary" class="space-y-5">
         @csrf
 
         <section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">

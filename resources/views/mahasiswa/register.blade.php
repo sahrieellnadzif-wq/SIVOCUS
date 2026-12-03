@@ -27,7 +27,7 @@
         </ol>
     </header>
 
-    <form action="{{ route('mahasiswa.register.store', ['event' => $event->slug]) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+    <form action="{{ route('mahasiswa.register.store', ['event' => $event->slug]) }}" method="POST" enctype="multipart/form-data" data-confirm-title="Kirim pendaftaran?" data-confirm-message="Pastikan data dan berkas Anda sudah benar sebelum dikirim." data-confirm-ok="Ya, Kirim" data-confirm-tone="primary" class="space-y-4">
         @csrf
 
         <!-- 1. DATA IDENTITAS MAHASISWA -->
@@ -51,7 +51,7 @@
                 <div class="min-w-0">
                     <label id="faculty-label" for="faculty-display" class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Fakultas <span class="text-rose-600">*</span></label>
                     <div class="relative min-w-0" data-responsive-select>
-                        <select id="faculty" name="faculty" required autocomplete="organization" data-responsive-select-native class="block w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-inputbg px-4 py-3 text-sm text-navy-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100">
+                        <select id="faculty" name="faculty" required autocomplete="organization" data-responsive-select-native class="sivocus-select block w-full min-w-0 max-w-full rounded-2xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-inputbg px-4 py-3 text-sm font-medium text-navy-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800/80 dark:text-slate-100">
                             <option value="">-- Pilih Fakultas --</option>
                             @foreach($faculties as $faculty)
                                 <option value="{{ $faculty }}" {{ old('faculty') === $faculty ? 'selected' : '' }}>{{ $faculty }}</option>
@@ -97,7 +97,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="division-first-choice" class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Divisi pilihan utama <span class="text-rose-600">*</span></label>
-                    <select id="division-first-choice" name="division_first_choice_id" required class="w-full rounded-xl border border-slate-200 bg-inputbg px-4 py-3 text-sm font-medium text-navy-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100">
+                    <select id="division-first-choice" name="division_first_choice_id" required class="sivocus-select w-full rounded-2xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-inputbg px-4 py-3 text-sm font-medium text-navy-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800/80 dark:text-slate-100">
                         <option value="">-- Pilih Divisi Utama --</option>
                         @foreach($event->divisions as $div)
                             <option value="{{ $div->id }}" {{ old('division_first_choice_id') == $div->id ? 'selected' : '' }}>
@@ -109,7 +109,7 @@
 
                 <div>
                     <label for="division-second-choice" class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Divisi pilihan cadangan <span class="font-normal text-slate-500 dark:text-slate-400">(opsional)</span></label>
-                    <select id="division-second-choice" name="division_second_choice_id" class="w-full rounded-xl border border-slate-200 bg-inputbg px-4 py-3 text-sm font-medium text-navy-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100">
+                    <select id="division-second-choice" name="division_second_choice_id" class="sivocus-select w-full rounded-2xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-inputbg px-4 py-3 text-sm font-medium text-navy-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800/80 dark:text-slate-100">
                         <option value="">-- Boleh Dikosongkan --</option>
                         @foreach($event->divisions as $div)
                             <option value="{{ $div->id }}" {{ old('division_second_choice_id') == $div->id ? 'selected' : '' }}>

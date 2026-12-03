@@ -8,6 +8,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboard;
 use App\Http\Controllers\NotificationController;
 use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Utama (Landing Page SIVOCUS)
@@ -19,7 +20,7 @@ Route::post('/login', [AuthController::class, 'authenticate'])->name('login.auth
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Pusat Notifikasi (Mahasiswa & Admin)
-Route::middleware(['auth'])->prefix('notifikasi')->name('notifications.')->group(function () {
+Route::middleware(['auth', PreventBackHistory::class])->prefix('notifikasi')->name('notifications.')->group(function () {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
     Route::post('/baca-semua', [NotificationController::class, 'markAllAsRead'])->name('read-all');
     Route::post('/{id}/baca', [NotificationController::class, 'markAsRead'])->name('read');
@@ -27,7 +28,7 @@ Route::middleware(['auth'])->prefix('notifikasi')->name('notifications.')->group
 });
 
 // Area Mahasiswa (Wajib Login)
-Route::middleware(['auth'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+Route::middleware(['auth', PreventBackHistory::class])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', [MahasiswaDashboard::class, 'index'])->name('dashboard');
     Route::get('/status', [MahasiswaDashboard::class, 'status'])->name('status');
     Route::get('/jadwal', [MahasiswaDashboard::class, 'schedule'])->name('schedule');
@@ -40,13 +41,15 @@ Route::middleware(['auth'])->prefix('mahasiswa')->name('mahasiswa.')->group(func
 });
 
 // Area Admin / Panitia (Wajib Login & Role Admin)
-Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', EnsureAdmin::class, PreventBackHistory::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
     Route::get('/profil', [AdminProfileController::class, 'show'])->name('profile');
     Route::post('/profil/foto', [AdminProfileController::class, 'updatePhoto'])->name('profile.photo');
     Route::get('/kegiatan', [AdminEventController::class, 'index'])->name('events.index');
     Route::get('/kegiatan/buat', [AdminEventController::class, 'create'])->name('events.create');
     Route::post('/kegiatan', [AdminEventController::class, 'store'])->name('events.store');
+    Route::get('/kegiatan/{event}/edit', [AdminEventController::class, 'edit'])->name('events.edit');
+    Route::put('/kegiatan/{event}', [AdminEventController::class, 'update'])->name('events.update');
     Route::delete('/kegiatan/{event}', [AdminEventController::class, 'destroy'])->name('events.destroy');
     Route::get('/pendaftar/{id}', [AdminDashboard::class, 'detailApplication'])->name('detail');
     Route::post('/pendaftar/{id}/review-berkas', [AdminDashboard::class, 'reviewBerkas'])->name('review.berkas');

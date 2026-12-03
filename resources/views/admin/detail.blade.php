@@ -125,7 +125,7 @@
                     <h3 class="font-bold text-slate-900 text-sm dark:text-white">Tahap 1: Seleksi Administrasi & Berkas</h3>
                 </div>
 
-                <form action="{{ route('admin.review.berkas', $application->id) }}" method="POST" class="space-y-3">
+                <form action="{{ route('admin.review.berkas', $application->id) }}" method="POST" data-confirm-title="Simpan hasil seleksi berkas?" data-confirm-message="Status berkas pendaftar akan diperbarui dan dikirim ke notifikasi mahasiswa." data-confirm-ok="Ya, Simpan" data-confirm-tone="primary" class="space-y-3">
                     @csrf
                     <div>
                         <label for="review-notes" class="block text-xs font-bold text-slate-700 mb-1 dark:text-slate-300">Catatan / alasan (wajib jika berkas ditolak)</label>
@@ -136,10 +136,10 @@
                     </div>
 
                     <div class="flex gap-2">
-                        <button type="submit" name="status" value="lolos_berkas" class="flex-1 py-2 px-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg text-xs transition">
+                        <button type="submit" name="status" value="lolos_berkas" data-confirm-title="Loloskan berkas pendaftar?" data-confirm-message="Pendaftar akan dinyatakan lolos seleksi berkas." data-confirm-ok="Ya, Loloskan" data-confirm-tone="primary" class="flex-1 py-2 px-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg text-xs transition">
                             Loloskan Berkas
                         </button>
-                        <button type="submit" name="status" value="tidak_lolos_berkas" class="flex-1 py-2 px-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs transition">
+                        <button type="submit" name="status" value="tidak_lolos_berkas" data-confirm-title="Tolak berkas pendaftar?" data-confirm-message="Pendaftar akan dinyatakan tidak lolos seleksi berkas." data-confirm-ok="Ya, Tolak" data-confirm-tone="danger" class="flex-1 py-2 px-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs transition">
                             Tolak Berkas
                         </button>
                     </div>
@@ -159,7 +159,7 @@
                     </div>
                 @else
                     <!-- Form Penjadwalan Wawancara -->
-                    <form action="{{ route('admin.schedule.interview', $application->id) }}" method="POST" class="space-y-3">
+                    <form action="{{ route('admin.schedule.interview', $application->id) }}" method="POST" data-confirm-title="Simpan jadwal wawancara?" data-confirm-message="Jadwal wawancara akan langsung tampil di akun mahasiswa." data-confirm-ok="Ya, Simpan" data-confirm-tone="primary" class="space-y-3">
                         @csrf
                         <div class="text-xs font-bold text-slate-700 dark:text-slate-300">Atur / Ubah Jadwal Wawancara:</div>
                         <div class="grid gap-3 sm:grid-cols-2">
@@ -172,7 +172,7 @@
                             />
                             <div>
                                 <label class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Metode Wawancara <span class="text-rose-600">*</span></label>
-                                <select name="method" class="w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm font-semibold text-slate-700 shadow-sm focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-800">
+                                <select name="method" class="sivocus-select w-full min-w-0 rounded-xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-white px-3.5 py-3 text-sm font-semibold text-slate-700 shadow-xs focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-800">
                                     <option value="offline" class="bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100" {{ ($application->interview && $application->interview->method === 'offline') ? 'selected' : '' }}>Offline (Tatap Muka)</option>
                                     <option value="online" class="bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100" {{ ($application->interview && $application->interview->method === 'online') ? 'selected' : '' }}>Online (GMeet / Zoom)</option>
                                 </select>
@@ -211,7 +211,7 @@
                     @endif
                 </div>
 
-                <form action="{{ route('admin.grade.interview', $application->id) }}" method="POST" class="space-y-4 pt-1">
+                <form action="{{ route('admin.grade.interview', $application->id) }}" method="POST" data-confirm-title="Simpan keputusan wawancara?" data-confirm-message="Nilai dan keputusan akhir akan dikirim ke akun mahasiswa." data-confirm-ok="Ya, Simpan" data-confirm-tone="primary" class="space-y-4 pt-1">
                     @csrf
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
@@ -222,7 +222,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-700 mb-1 dark:text-slate-300">Keputusan Akhir Seleksi:</label>
-                            <select name="final_decision" required class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 font-bold dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-800">
+                            <select name="final_decision" required class="sivocus-select w-full rounded-xl border border-slate-200 border-l-[3px] border-l-teal-500 bg-slate-50 p-2.5 text-xs font-bold text-slate-800 shadow-xs focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:border-l-teal-400 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-800">
                                 <option value="lolos_wawancara" class="bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100" {{ $application->status === 'lolos_wawancara' ? 'selected' : '' }}>LOLOS (DITERIMA FINAL)</option>
                                 <option value="tidak_lolos_wawancara" class="bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100" {{ $application->status === 'tidak_lolos_wawancara' ? 'selected' : '' }}>TIDAK LOLOS</option>
                             </select>
